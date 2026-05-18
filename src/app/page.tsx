@@ -1,22 +1,39 @@
 "use client";
 
-import { useEffect } from "react";
-import { fetchActivities, fetchEmissionFactors } from "@/lib/api";
+import { MonthEmissionChart } from "@/components/dashboard/month-emission-chart";
+import SummaryCards from "@/components/dashboard/summary-cards";
+import { useActivitiesData } from "@/hooks/queries/use-activities-data";
+import { useEmissionFactorsData } from "@/hooks/queries/use-emssion-factors-data";
+import { calculateEmissions } from "@/lib/utils";
+import Loading from "./loading";
 
 export default function Home() {
-  useEffect(() => {
-    fetchActivities().then(console.log);
-    fetchEmissionFactors().then(console.log);
-  }, []);
+  const {
+    data: activities,
+    isLoading: isActivitiesLoading,
+    isError: isActivitiesError,
+  } = useActivitiesData();
+
+  const {
+    data: emissionFactors,
+    isLoading: isEmissionFactorsLoading,
+    isError: isEmissionFactorsError,
+  } = useEmissionFactorsData();
+
+  if (isActivitiesLoading || isEmissionFactorsLoading) return <Loading />;
+  if (isActivitiesError) throw new Error("활동 데이터를 불러오지 못했습니다.");
+  if (isEmissionFactorsError)
+    throw new Error("배출 계수 데이터를 불러오지 못했습니다.");
+
+  const emissionResults =
+    !activities || !emissionFactors
+      ? []
+      : calculateEmissions({ activities, emissionFactors });
 
   return (
     <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-      <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-        <div className="bg-muted/50 aspect-video rounded-xl" />
-        <div className="bg-muted/50 aspect-video rounded-xl" />
-        <div className="bg-muted/50 aspect-video rounded-xl" />
-      </div>
-      <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+      <SummaryCards results={emissionResults} />
+      <MonthEmissionChart results={emissionResults} />
     </div>
   );
 }
