@@ -1,0 +1,41 @@
+import { Activity, EmissionFactor } from "@/types";
+
+export const activities: Activity[] = [
+  { id: "a-001", date: "2025-01-01", type: "전기", description: "한국전력", amount: 110.0, productId: "CT-045" },
+  { id: "a-002", date: "2025-02-01", type: "전기", description: "한국전력", amount: 112.0, productId: "CT-045" },
+  { id: "a-003", date: "2025-03-01", type: "전기", description: "한국전력", amount: 115.0, productId: "CT-045" },
+  { id: "a-004", date: "2025-04-01", type: "전기", description: "한국전력", amount: 130.0, productId: "CT-045" },
+  { id: "a-005", date: "2025-05-01", type: "전기", description: "한국전력", amount: 120.0, productId: "CT-045" },
+  { id: "a-006", date: "2025-06-01", type: "전기", description: "한국전력", amount: 110.0, productId: "CT-045" },
+  { id: "a-007", date: "2025-07-01", type: "전기", description: "한국전력", amount: 120.0, productId: "CT-045" },
+  { id: "a-008", date: "2025-08-01", type: "전기", description: "한국전력", amount: 111.0, productId: "CT-045" },
+  { id: "a-009", date: "2025-05-01", type: "전기", description: "한국전력", amount: 101.0, productId: "CT-045" },
+  { id: "a-010", date: "2025-01-01", type: "원소재", description: "플라스틱 1", amount: 230.0, productId: "CT-045" },
+  { id: "a-011", date: "2025-02-01", type: "원소재", description: "플라스틱 1", amount: 340.0, productId: "CT-045" },
+  { id: "a-012", date: "2025-03-01", type: "원소재", description: "플라스틱 2", amount: 23.0, productId: "CT-045" },
+  { id: "a-013", date: "2025-03-01", type: "원소재", description: "플라스틱 1", amount: 430.0, productId: "CT-045" },
+  { id: "a-014", date: "2025-04-01", type: "원소재", description: "플라스틱 1", amount: 510.0, productId: "CT-045" },
+  { id: "a-015", date: "2025-05-01", type: "원소재", description: "플라스틱 1", amount: 424.0, productId: "CT-045" },
+  { id: "a-016", date: "2025-05-01", type: "원소재", description: "플라스틱 2", amount: 40.0, productId: "CT-045" },
+  { id: "a-017", date: "2025-06-01", type: "원소재", description: "플라스틱 1", amount: 450.0, productId: "CT-045" },
+  { id: "a-018", date: "2025-07-01", type: "원소재", description: "플라스틱 1", amount: 340.0, productId: "CT-045" },
+  { id: "a-019", date: "2025-07-01", type: "원소재", description: "플라스틱 2", amount: 43.0, productId: "CT-045" },
+  { id: "a-020", date: "2025-08-01", type: "원소재", description: "플라스틱 1", amount: 230.0, productId: "CT-045" },
+  { id: "a-021", date: "2025-05-01", type: "원소재", description: "플라스틱 1", amount: 232.0, productId: "CT-045" },
+  { id: "a-022", date: "2025-01-01", type: "운송", description: "트럭", amount: 41.0, productId: "CT-045" },
+  { id: "a-023", date: "2025-02-01", type: "운송", description: "트럭", amount: 211.0, productId: "CT-045" },
+  { id: "a-024", date: "2025-03-01", type: "운송", description: "트럭", amount: 123.0, productId: "CT-045" },
+  { id: "a-025", date: "2025-04-01", type: "운송", description: "트럭", amount: 42.0, productId: "CT-045" },
+  { id: "a-026", date: "2025-05-01", type: "운송", description: "트럭", amount: 123.0, productId: "CT-045" },
+  { id: "a-027", date: "2025-06-01", type: "운송", description: "트럭", amount: 123.0, productId: "CT-045" },
+  { id: "a-028", date: "2025-07-01", type: "운송", description: "트럭", amount: 41.0, productId: "CT-045" },
+  { id: "a-029", date: "2025-08-01", type: "운송", description: "트럭", amount: 123.0, productId: "CT-045" },
+  { id: "a-030", date: "2025-05-01", type: "운송", description: "트럭", amount: 12.0, productId: "CT-045" },
+];
+
+export const emissionFactors: EmissionFactor[] = [
+  { id: "ef-001", type: "전기", name: "한국전력", factor: 0.456, scope: 2, effectiveDate: "2025-01-01", isActive: true },
+  { id: "ef-002", type: "원소재", name: "플라스틱 1", factor: 2.3, scope: 3, effectiveDate: "2025-01-01", isActive: true },
+  { id: "ef-003", type: "원소재", name: "플라스틱 2", factor: 3.2, scope: 3, effectiveDate: "2025-01-01", isActive: true },
+  { id: "ef-004", type: "운송", name: "트럭", factor: 3.5, scope: 3, effectiveDate: "2025-01-01", isActive: true },
+];
