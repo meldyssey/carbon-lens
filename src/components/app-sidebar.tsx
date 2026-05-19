@@ -51,7 +51,7 @@ export function AppSidebar() {
               <SidebarMenuButton asChild>
                 <Link href="/">
                   <LayoutDashboard />
-                  <span>Dashboard</span>
+                  <span>대시보드</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

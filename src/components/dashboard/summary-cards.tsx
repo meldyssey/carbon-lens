@@ -12,7 +12,6 @@ export default function SummaryCards({
 }: {
   results: EmissionResult[];
 }) {
-  console.log(results);
   const total = results.reduce((sum, r) => sum + r.emissionKgCo2e, 0);
   const scope1 = results
     .filter((r) => r.factor.scope === 1)

@@ -21,7 +21,6 @@ export function MonthEmissionChart({ results }: { results: EmissionResult[] }) {
   )
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([month, value]) => ({ month, value }));
-  console.log(chartData);
 
   const chartConfig = {
     emission: { label: "배출량(kgCO₂e)" },

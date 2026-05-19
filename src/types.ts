@@ -26,3 +26,10 @@ export interface EmissionResult {
   factor: EmissionFactor;
   emissionKgCo2e: number; // amount × factor
 }
+
+export type UseMutationCallback = {
+  onSuccess?: () => void;
+  onError?: (error: Error) => void;
+  onMutate?: () => void;
+  onSettled?: () => void;
+};
