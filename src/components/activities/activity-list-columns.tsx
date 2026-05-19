@@ -1,13 +1,7 @@
 "use client";
 
-import { Activity, ActivityType } from "@/types";
+import { Activity } from "@/types";
 import { ColumnDef } from "@tanstack/react-table";
-
-const UNIT_MAP: Record<ActivityType, string> = {
-  전기: "kWh",
-  원소재: "kg",
-  운송: "ton-km",
-};
 
 export const columns: ColumnDef<Activity>[] = [
   {
@@ -31,8 +25,7 @@ export const columns: ColumnDef<Activity>[] = [
     header: "량",
   },
   {
-    id: "unit",
+    accessorKey: "unit",
     header: "단위",
-    cell: ({ row }) => UNIT_MAP[row.original.type],
   },
 ];

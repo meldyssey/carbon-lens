@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ActivityType, EmissionFactor } from "@/types";
+import { EmissionFactor } from "@/types";
 import { useCreateActivity } from "@/hooks/mutations/use-create-activity";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,14 +27,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const ACTIVITY_TYPES: ActivityType[] = ["전기", "원소재", "운송"];
-
-const UNIT_MAP: Record<ActivityType, string> = {
-  전기: "kWh",
-  원소재: "kg",
-  운송: "ton-km",
-};
-
 type FormErrors = Partial<
   Record<"date" | "type" | "description" | "amount", string>
 >;
@@ -49,7 +41,7 @@ export default function ActivityEditorModal({
   emissionFactors: EmissionFactor[];
 }) {
   const [date, setDate] = useState("");
-  const [type, setType] = useState<ActivityType | "">("");
+  const [type, setType] = useState("");
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
@@ -62,11 +54,14 @@ export default function ActivityEditorModal({
     reset: resetMutation,
   } = useCreateActivity();
 
+  const activeFactors = emissionFactors.filter((ef) => ef.isActive);
+  const activityTypes = [...new Set(activeFactors.map((ef) => ef.type))];
+
   const filteredFactors = type
-    ? (emissionFactors ?? []).filter((ef) => ef.type === type && ef.isActive)
+    ? activeFactors.filter((ef) => ef.type === type)
     : [];
 
-  const selectedUnit = type ? UNIT_MAP[type] : "";
+  const selectedUnit = filteredFactors[0]?.unit ?? "";
 
   useEffect(() => {
     if (!open) {
@@ -94,7 +89,7 @@ export default function ActivityEditorModal({
     e.preventDefault();
     if (!validate() || !type) return;
     mutate(
-      { date, type, description, amount: Number(amount), productId: "CT-045" },
+      { date, type, description, amount: Number(amount), unit: selectedUnit, productId: "CT-045" },
       { onSuccess: () => onOpenChange(false) },
     );
   }
@@ -122,7 +117,7 @@ export default function ActivityEditorModal({
               <Select
                 value={type}
                 onValueChange={(v) => {
-                  setType(v as ActivityType);
+                  setType(v);
                   setDescription("");
                 }}
               >
@@ -130,7 +125,7 @@ export default function ActivityEditorModal({
                   <SelectValue placeholder="선택해주세요" />
                 </SelectTrigger>
                 <SelectContent>
-                  {ACTIVITY_TYPES.map((t) => (
+                  {activityTypes.map((t) => (
                     <SelectItem key={t} value={t}>
                       {t}
                     </SelectItem>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ActivityType, EmissionFactor, GhgScope } from "@/types";
+import { EmissionFactor, GhgScope } from "@/types";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,13 +27,8 @@ import {
 } from "@/components/ui/select";
 import { useCreateEmissionFactor } from "@/hooks/mutations/use-create-emission-factor";
 
-const ACTIVITY_TYPES: ActivityType[] = ["전기", "원소재", "운송"];
 
-const UNIT_MAP: Record<ActivityType, string> = {
-  전기: "kgCO₂e/kWh",
-  원소재: "kgCO₂e/kg",
-  운송: "kgCO₂e/ton-km",
-};
+
 
 const SCOPE_LABELS: Record<GhgScope, string> = {
   1: "Scope 1 — 직접 배출",
@@ -42,7 +37,7 @@ const SCOPE_LABELS: Record<GhgScope, string> = {
 };
 
 type FormErrors = Partial<
-  Record<"type" | "name" | "factor" | "scope" | "effectiveDate", string>
+  Record<"type" | "name" | "unit" | "factor" | "scope" | "effectiveDate", string>
 >;
 
 export default function EmissionFactorsEditorModal({
@@ -54,8 +49,9 @@ export default function EmissionFactorsEditorModal({
   onOpenChange: (open: boolean) => void;
   emissionFactors: EmissionFactor[];
 }) {
-  const [type, setType] = useState<ActivityType | "">("");
+  const [type, setType] = useState("");
   const [name, setName] = useState("");
+  const [unit, setUnit] = useState("");
   const [factor, setFactor] = useState("");
   const [scope, setScope] = useState<GhgScope | "">("");
   const [effectiveDate, setEffectiveDate] = useState("");
@@ -69,12 +65,13 @@ export default function EmissionFactorsEditorModal({
     reset: resetMutation,
   } = useCreateEmissionFactor();
 
-  const selectedUnit = type ? UNIT_MAP[type] : "";
+  const activityTypes = [...new Set(emissionFactors.map((ef) => ef.type))];
 
   useEffect(() => {
     if (!open) {
       setType("");
       setName("");
+      setUnit("");
       setFactor("");
       setScope("");
       setEffectiveDate("");
@@ -85,8 +82,9 @@ export default function EmissionFactorsEditorModal({
 
   function validate(): boolean {
     const newErrors: FormErrors = {};
-    if (!type) newErrors.type = "활동 유형을 선택해주세요.";
+    if (!type.trim()) newErrors.type = "활동 유형을 입력해주세요.";
     if (!name.trim()) newErrors.name = "이름을 입력해주세요.";
+    if (!unit.trim()) newErrors.unit = "단위를 입력해주세요.";
     if (!factor || Number(factor) <= 0)
       newErrors.factor = "0보다 큰 값을 입력해주세요.";
     if (!scope) newErrors.scope = "GHG 스코프를 선택해주세요.";
@@ -97,27 +95,31 @@ export default function EmissionFactorsEditorModal({
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!validate() || !type || !scope) return;
+    if (!validate() || !scope) return;
     mutate(
       {
-        type,
+        type: type.trim(),
         name: name.trim(),
+        unit: unit.trim(),
         factor: Number(factor),
         scope,
         effectiveDate,
-        isActive: true,
       },
       { onSuccess: () => onOpenChange(false) },
     );
   }
 
-  const existingNamesForType = type
-    ? [
-        ...new Set(
-          emissionFactors.filter((ef) => ef.type === type).map((ef) => ef.name),
-        ),
-      ]
+  const existingFactorsForType = type
+    ? emissionFactors.filter((ef) => ef.type === type)
     : [];
+
+  const existingNamesForType = [...new Set(existingFactorsForType.map((ef) => ef.name))];
+
+  function handleNameChange(value: string) {
+    setName(value);
+    const match = existingFactorsForType.find((ef) => ef.name === value);
+    if (match) setUnit(match.unit);
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -129,21 +131,18 @@ export default function EmissionFactorsEditorModal({
           <FieldGroup>
             <Field>
               <FieldTitle>활동 유형</FieldTitle>
-              <Select
+              <Input
+                type="text"
                 value={type}
-                onValueChange={(v) => setType(v as ActivityType)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="선택해주세요" />
-                </SelectTrigger>
-                <SelectContent>
-                  {ACTIVITY_TYPES.map((t) => (
-                    <SelectItem key={t} value={t}>
-                      {t}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                onChange={(e) => setType(e.target.value)}
+                placeholder="예: 전기, 원소재, 운송"
+                list="existing-types"
+              />
+              <datalist id="existing-types">
+                {activityTypes.map((t) => (
+                  <option key={t} value={t} />
+                ))}
+              </datalist>
               <FieldError>{errors.type}</FieldError>
             </Field>
 
@@ -152,7 +151,7 @@ export default function EmissionFactorsEditorModal({
               <Input
                 type="text"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => handleNameChange(e.target.value)}
                 placeholder={
                   existingNamesForType.length > 0
                     ? `예: ${existingNamesForType[0]}`
@@ -171,11 +170,33 @@ export default function EmissionFactorsEditorModal({
             </Field>
 
             <Field>
+              <FieldTitle>단위</FieldTitle>
+              <Input
+                type="text"
+                value={unit}
+                onChange={(e) => setUnit(e.target.value)}
+                placeholder="예: kWh, kg, ton-km"
+                list="existing-units"
+              />
+              {(() => {
+                const units = [...new Set(emissionFactors.map((ef) => ef.unit))];
+                return (
+                  <datalist id="existing-units">
+                    {units.map((u) => (
+                      <option key={u} value={u} />
+                    ))}
+                  </datalist>
+                );
+              })()}
+              <FieldError>{errors.unit}</FieldError>
+            </Field>
+
+            <Field>
               <FieldTitle>
                 배출 계수
-                {selectedUnit && (
+                {unit && (
                   <span className="text-muted-foreground ml-1 font-normal">
-                    ({selectedUnit})
+                    (kgCO₂e/{unit})
                   </span>
                 )}
               </FieldTitle>

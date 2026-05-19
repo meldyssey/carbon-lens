@@ -13,9 +13,24 @@ export async function fetchActivities() {
   return _activities.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+function computeIsActive(factors: EmissionFactor[]): EmissionFactor[] {
+  const latestByKey = new Map<string, string>();
+  for (const f of factors) {
+    const key = `${f.type}|${f.name}|${f.scope}`;
+    const current = latestByKey.get(key);
+    if (!current || f.effectiveDate > current) {
+      latestByKey.set(key, f.effectiveDate);
+    }
+  }
+  return factors.map((f) => ({
+    ...f,
+    isActive: f.effectiveDate === latestByKey.get(`${f.type}|${f.name}|${f.scope}`),
+  }));
+}
+
 export async function fetchEmissionFactors() {
   await delay(jitter());
-  return _emissionFactors.sort((a, b) =>
+  return computeIsActive(_emissionFactors).sort((a, b) =>
     b.effectiveDate.localeCompare(a.effectiveDate),
   );
 }
@@ -29,11 +44,11 @@ export async function createActivity(activity: Omit<Activity, "id">) {
 }
 
 export async function createEmissionFactor(
-  emissionFactor: Omit<EmissionFactor, "id">,
+  emissionFactor: Omit<EmissionFactor, "id" | "isActive">,
 ) {
   await delay(jitter());
   if (maybeFail()) throw new Error("Save failed");
-  const created = { ...emissionFactor, id: crypto.randomUUID() };
+  const created = { ...emissionFactor, id: crypto.randomUUID(), isActive: false };
   _emissionFactors = [..._emissionFactors, created];
   return created;
 }
