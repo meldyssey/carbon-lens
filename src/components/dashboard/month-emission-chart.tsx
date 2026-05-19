@@ -37,7 +37,7 @@ export function MonthEmissionChart({
     <Card>
       <CardHeader>
         <div>
-          <CardTitle>{year}년 월별 배출량 추이</CardTitle>
+          <CardTitle>월별 배출량 추이</CardTitle>
         </div>
         <span className="text-muted-foreground text-sm">단위: kgCO₂e</span>
       </CardHeader>
@@ -63,7 +63,17 @@ export function MonthEmissionChart({
             <YAxis tickLine={false} axisLine={false} tickMargin={8} />
             <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent nameKey="emission" />}
+              content={
+                <ChartTooltipContent
+                  nameKey="emission"
+                  formatter={(value) => (
+                    <span className="tabular-nums">
+                      {Number(value).toFixed(1)}
+                      <span className="text-muted-foreground">kgCO₂e</span>
+                    </span>
+                  )}
+                />
+              }
             />
             <Line
               dataKey="value"

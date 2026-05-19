@@ -175,7 +175,17 @@ export default function SummaryCards({
               />
               <ChartTooltip
                 cursor={false}
-                content={<ChartTooltipContent nameKey="type" hideLabel />}
+                content={
+                  <ChartTooltipContent
+                    nameKey="type"
+                    formatter={(value) => (
+                      <span className="tabular-nums">
+                        {Number(value).toFixed(1)}
+                        <span className="text-muted-foreground">kgCO₂e</span>
+                      </span>
+                    )}
+                  />
+                }
               />
               <Bar dataKey="value" radius={4}>
                 {typeData.map((entry) => (
