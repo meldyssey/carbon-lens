@@ -15,6 +15,24 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+const items = [
+  {
+    title: "대시보드",
+    url: "/",
+    icon: LayoutDashboard,
+  },
+  {
+    title: "활동데이터",
+    url: "/activities",
+    icon: TableOfContents,
+  },
+  {
+    title: "배출계수",
+    url: "/emission-factors",
+    icon: Database,
+  },
+];
+
 export function AppSidebar() {
   return (
     <Sidebar collapsible="icon">
@@ -34,53 +52,21 @@ export function AppSidebar() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarHeader className="group-data-[collapsible=icon]:items-center group-data-[collapsible=icon]:justify-center">
-        <SidebarMenu className="group-data-[collapsible=icon]:justify-center">
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              asChild
-              className="group-data-[collapsible=icon]:justify-center!"
-            ></SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/">
-                  <LayoutDashboard />
-                  <span>대시보드</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/activities">
-                  <TableOfContents />
-                  <span>활동데이터</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild>
-                <Link href="/emission-factors">
-                  <Database />
-                  <span>배출계수</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
+        {items.map((item) => (
+          <SidebarGroup key={item.title}>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <Link href={item.url}>
+                    <item.icon />
+                    <span>{item.title}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
     </Sidebar>
   );
