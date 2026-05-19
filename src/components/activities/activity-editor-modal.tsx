@@ -8,6 +8,7 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -99,6 +100,9 @@ export default function ActivityEditorModal({
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>활동 데이터 추가</DialogTitle>
+          <DialogDescription className="sr-only">
+            활동 데이터를 입력하고 저장합니다.
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <FieldGroup>

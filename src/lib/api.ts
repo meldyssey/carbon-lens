@@ -24,7 +24,8 @@ function computeIsActive(factors: EmissionFactor[]): EmissionFactor[] {
   }
   return factors.map((f) => ({
     ...f,
-    isActive: f.effectiveDate === latestByKey.get(`${f.type}|${f.name}|${f.scope}`),
+    isActive:
+      f.effectiveDate === latestByKey.get(`${f.type}|${f.name}|${f.scope}`),
   }));
 }
 
@@ -37,7 +38,10 @@ export async function fetchEmissionFactors() {
 
 export async function createActivity(activity: Omit<Activity, "id">) {
   await delay(jitter());
-  if (maybeFail()) throw new Error("Save failed");
+  if (maybeFail())
+    throw new Error(
+      "활동 데이터 생성에 실패했습니다. 잠시 후 다시 시도해주세요.",
+    );
   const created = { ...activity, id: crypto.randomUUID() };
   _activities = [..._activities, created];
   return created;
@@ -47,8 +51,13 @@ export async function createEmissionFactor(
   emissionFactor: Omit<EmissionFactor, "id" | "isActive">,
 ) {
   await delay(jitter());
-  if (maybeFail()) throw new Error("Save failed");
-  const created = { ...emissionFactor, id: crypto.randomUUID(), isActive: false };
+  if (maybeFail())
+    throw new Error("배출계수 생성에 실패했습니다. 잠시 후 다시 시도해주세요.");
+  const created = {
+    ...emissionFactor,
+    id: crypto.randomUUID(),
+    isActive: false,
+  };
   _emissionFactors = [..._emissionFactors, created];
   return created;
 }

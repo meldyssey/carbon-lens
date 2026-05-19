@@ -7,6 +7,7 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -126,6 +127,9 @@ export default function EmissionFactorsEditorModal({
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>배출 계수 추가</DialogTitle>
+          <DialogDescription className="sr-only">
+            배출 계수를 입력하고 저장합니다.
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit}>
           <FieldGroup>
