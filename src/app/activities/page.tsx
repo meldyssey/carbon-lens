@@ -6,7 +6,7 @@ import ActivityList from "@/components/activities/activity-list";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { PlusIcon } from "lucide-react";
-import { useEmissionFactorsData } from "@/hooks/queries/use-emssion-factors-data";
+import { useEmissionFactorsData } from "@/hooks/queries/use-emission-factors-data";
 import ActivityEditorModal from "@/components/activities/activity-editor-modal";
 
 export default function Page() {

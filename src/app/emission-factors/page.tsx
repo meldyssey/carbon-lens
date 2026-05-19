@@ -4,7 +4,7 @@ import Loading from "../loading";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { PlusIcon } from "lucide-react";
-import { useEmissionFactorsData } from "@/hooks/queries/use-emssion-factors-data";
+import { useEmissionFactorsData } from "@/hooks/queries/use-emission-factors-data";
 import EmissionList from "@/components/emission-factors/emission-factor-list";
 import EmissionFactorsEditorModal from "@/components/emission-factors/emission-factor-editor-modal";
 

@@ -3,7 +3,7 @@
 import { MonthEmissionChart } from "@/components/dashboard/month-emission-chart";
 import SummaryCards from "@/components/dashboard/summary-cards";
 import { useActivitiesData } from "@/hooks/queries/use-activities-data";
-import { useEmissionFactorsData } from "@/hooks/queries/use-emssion-factors-data";
+import { useEmissionFactorsData } from "@/hooks/queries/use-emission-factors-data";
 import { calculateEmissions } from "@/lib/utils";
 import Loading from "./loading";
 import { useState } from "react";

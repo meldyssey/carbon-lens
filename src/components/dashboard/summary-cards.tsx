@@ -19,7 +19,6 @@ import {
   PolarAngleAxis,
   BarChart,
   Bar,
-  Cell,
   XAxis,
   YAxis,
 } from "recharts";
@@ -64,6 +63,7 @@ export default function SummaryCards({
     value: results
       .filter((r) => r.activity.type === type)
       .reduce((sum, r) => sum + r.emissionKgCo2e, 0),
+    fill: `var(--color-${type})`,
   }));
 
   return (
@@ -187,11 +187,7 @@ export default function SummaryCards({
                   />
                 }
               />
-              <Bar dataKey="value" radius={4}>
-                {typeData.map((entry) => (
-                  <Cell key={entry.type} fill={`var(--color-${entry.type})`} />
-                ))}
-              </Bar>
+              <Bar dataKey="value" radius={4} />
             </BarChart>
           </ChartContainer>
         </CardContent>
