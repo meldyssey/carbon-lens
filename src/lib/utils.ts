@@ -16,7 +16,7 @@ export function calculateEmissions({
   return activities
     .map((activity) => {
       const factor = emissionFactors.find(
-        (ef) => ef.name === activity.description && ef.isActive,
+        (ef) => ef.type === activity.type && ef.name === activity.description && ef.isActive,
       );
       if (!factor) return null;
       return {
