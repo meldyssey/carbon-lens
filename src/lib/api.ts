@@ -26,17 +26,11 @@ export async function createActivity(activity: Omit<Activity, "id">) {
   return created;
 }
 
-export async function createOrUpdateEmissionFactors(
-  emissionFactor: Omit<EmissionFactor, "id"> & { id?: string },
+export async function createEmissionFactor(
+  emissionFactor: Omit<EmissionFactor, "id">,
 ) {
   await delay(jitter());
   if (maybeFail()) throw new Error("Save failed");
-  if (emissionFactor.id) {
-    _emissionFactors = _emissionFactors.map((v) =>
-      v.id === emissionFactor.id ? (emissionFactor as EmissionFactor) : v,
-    );
-    return emissionFactor as EmissionFactor;
-  }
   const created = { ...emissionFactor, id: crypto.randomUUID() };
   _emissionFactors = [..._emissionFactors, created];
   return created;

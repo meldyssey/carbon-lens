@@ -5,9 +5,9 @@ import Loading from "../loading";
 import ActivityList from "@/components/activities/activity-list";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import ActivityModal from "@/components/activities/activity-editor-modal";
 import { PlusIcon } from "lucide-react";
 import { useEmissionFactorsData } from "@/hooks/queries/use-emssion-factors-data";
+import ActivityEditorModal from "@/components/activities/activity-editor-modal";
 
 export default function Page() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -37,7 +37,7 @@ export default function Page() {
         </Button>
       </div>
       <ActivityList activities={activities ?? []} />
-      <ActivityModal
+      <ActivityEditorModal
         open={isModalOpen}
         onOpenChange={setIsModalOpen}
         emissionFactors={emissionFactors ?? []}

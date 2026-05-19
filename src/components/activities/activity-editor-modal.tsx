@@ -35,9 +35,11 @@ const UNIT_MAP: Record<ActivityType, string> = {
   운송: "ton-km",
 };
 
-type FormErrors = Partial<Record<"date" | "type" | "description" | "amount", string>>;
+type FormErrors = Partial<
+  Record<"date" | "type" | "description" | "amount", string>
+>;
 
-export default function ActivityModal({
+export default function ActivityEditorModal({
   open,
   onOpenChange,
   emissionFactors,

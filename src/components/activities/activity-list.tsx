@@ -1,6 +1,6 @@
 import { Activity } from "@/types";
-import { DataTable } from "./activity-list-data-table";
 import { columns } from "./activity-list-columns";
+import { DataTable } from "../ui/data-table";
 
 export default function ActivityList({
   activities,
