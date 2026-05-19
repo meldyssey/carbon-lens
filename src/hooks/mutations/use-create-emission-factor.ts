@@ -3,12 +3,12 @@ import { UseMutationCallback } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useCreateEmissionFactor(callbacks?: UseMutationCallback) {
-  const QueryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: createEmissionFactor,
     onSuccess: () => {
-      QueryClient.invalidateQueries({ queryKey: ["emissionFactors"] });
+      queryClient.invalidateQueries({ queryKey: ["emissionFactors"] });
       if (callbacks?.onSuccess) callbacks.onSuccess();
     },
 
