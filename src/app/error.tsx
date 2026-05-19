@@ -17,7 +17,10 @@ export default function Error({
     console.error(error.message);
   }, [error]);
   return (
-    <div>
+    <div className="flex h-full flex-col items-center justify-center gap-2">
+      <span className="text-xl font-bold group-data-[collapsible=icon]:hidden">
+        Carbon Lens
+      </span>
       <h3>오류가 발생했습니다</h3>
       <Button
         onClick={() => {

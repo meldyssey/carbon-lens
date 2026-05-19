@@ -8,19 +8,26 @@ import {
 } from "../ui/chart";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 
-export function MonthEmissionChart({ results }: { results: EmissionResult[] }) {
-  const chartData = Object.entries(
-    results.reduce(
-      (acc, r) => {
-        const month = r.activity.date.slice(0, 7);
-        acc[month] = (acc[month] ?? 0) + r.emissionKgCo2e;
-        return acc;
-      },
-      {} as Record<string, number>,
-    ),
-  )
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([month, value]) => ({ month, value }));
+export function MonthEmissionChart({
+  results,
+  year,
+}: {
+  results: EmissionResult[];
+  year: string;
+}) {
+  const monthlyTotals = results.reduce(
+    (acc, r) => {
+      const month = r.activity.date.slice(0, 7);
+      acc[month] = (acc[month] ?? 0) + r.emissionKgCo2e;
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  const chartData = Array.from({ length: 12 }, (_, i) => {
+    const month = `${year}-${String(i + 1).padStart(2, "0")}`;
+    return { month, value: monthlyTotals[month] ?? 0 };
+  });
 
   const chartConfig = {
     emission: { label: "배출량(kgCO₂e)" },
@@ -30,7 +37,7 @@ export function MonthEmissionChart({ results }: { results: EmissionResult[] }) {
     <Card>
       <CardHeader>
         <div>
-          <CardTitle>2025년 월별 배출량 추이</CardTitle>
+          <CardTitle>{year}년 월별 배출량 추이</CardTitle>
         </div>
         <span className="text-muted-foreground text-sm">단위: kgCO₂e</span>
       </CardHeader>
