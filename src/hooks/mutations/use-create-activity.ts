@@ -1,5 +1,5 @@
 import { createActivity } from "@/lib/api";
-import { Activity, UseMutationCallback } from "@/types";
+import { UseMutationCallback } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useCreateActivity(callbacks?: UseMutationCallback) {
@@ -7,11 +7,8 @@ export function useCreateActivity(callbacks?: UseMutationCallback) {
 
   return useMutation({
     mutationFn: createActivity,
-    onSuccess: (newActivity) => {
-      QueryClient.setQueryData<Activity[]>(["activities"], (prevActivities) => {
-        if (!prevActivities) return [newActivity];
-        return [...prevActivities, newActivity];
-      });
+    onSuccess: () => {
+      QueryClient.invalidateQueries({ queryKey: ["activities"] });
       if (callbacks?.onSuccess) callbacks.onSuccess();
     },
     onError: (error) => {

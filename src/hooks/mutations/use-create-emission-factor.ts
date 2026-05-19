@@ -1,5 +1,5 @@
 import { createEmissionFactor } from "@/lib/api";
-import { EmissionFactor, UseMutationCallback } from "@/types";
+import { UseMutationCallback } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useCreateEmissionFactor(callbacks?: UseMutationCallback) {
@@ -7,16 +7,11 @@ export function useCreateEmissionFactor(callbacks?: UseMutationCallback) {
 
   return useMutation({
     mutationFn: createEmissionFactor,
-    onSuccess: (newEmissionFactor) => {
-      QueryClient.setQueryData<EmissionFactor[]>(
-        ["emissionFactors"],
-        (prevEmissionFactor) => {
-          if (!prevEmissionFactor) return [newEmissionFactor];
-          return [...prevEmissionFactor, newEmissionFactor];
-        },
-      );
+    onSuccess: () => {
+      QueryClient.invalidateQueries({ queryKey: ["emissionFactors"] });
       if (callbacks?.onSuccess) callbacks.onSuccess();
     },
+
     onError: (error) => {
       if (callbacks?.onError) callbacks.onError(error);
     },

@@ -10,12 +10,14 @@ const maybeFail = () => Math.random() < 0.15;
 
 export async function fetchActivities() {
   await delay(jitter());
-  return _activities;
+  return _activities.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function fetchEmissionFactors() {
   await delay(jitter());
-  return _emissionFactors;
+  return _emissionFactors.sort((a, b) =>
+    b.effectiveDate.localeCompare(a.effectiveDate),
+  );
 }
 
 export async function createActivity(activity: Omit<Activity, "id">) {
