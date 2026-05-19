@@ -32,6 +32,7 @@ export default function Home() {
 
   return (
     <>
+      <h1 className="px-2 text-2xl font-bold">대시보드</h1>
       <SummaryCards results={emissionResults} />
       <MonthEmissionChart results={emissionResults} />
     </>

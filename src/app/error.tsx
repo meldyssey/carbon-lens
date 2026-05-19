@@ -1,6 +1,7 @@
 // 서버, 클라이언트 어떤 환경에서 에러가 발생하던지 에러 컴포넌트가 대응할 수 있도록 하기 위해
 "use client";
 
+import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { startTransition, useEffect } from "react";
 
@@ -18,7 +19,7 @@ export default function Error({
   return (
     <div>
       <h3>오류가 발생했습니다</h3>
-      <button
+      <Button
         onClick={() => {
           // 안의 함수가 한 몸처럼 움직임
           startTransition(() => {
@@ -28,7 +29,7 @@ export default function Error({
         }}
       >
         다시 시도
-      </button>
+      </Button>
     </div>
   );
 }

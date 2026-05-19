@@ -29,19 +29,22 @@ export default function Page() {
     throw new Error("배출 계수 데이터를 불러오지 못했습니다.");
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex justify-end">
-        <Button size="lg" onClick={() => setIsModalOpen(true)}>
-          <PlusIcon />
-          활동 데이터 추가
-        </Button>
+    <>
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between">
+          <h1 className="px-2 text-2xl font-bold">활동데이터</h1>
+          <Button size="lg" onClick={() => setIsModalOpen(true)}>
+            <PlusIcon />
+            활동 데이터 추가
+          </Button>
+        </div>
+        <ActivityList activities={activities ?? []} />
+        <ActivityEditorModal
+          open={isModalOpen}
+          onOpenChange={setIsModalOpen}
+          emissionFactors={emissionFactors ?? []}
+        />
       </div>
-      <ActivityList activities={activities ?? []} />
-      <ActivityEditorModal
-        open={isModalOpen}
-        onOpenChange={setIsModalOpen}
-        emissionFactors={emissionFactors ?? []}
-      />
-    </div>
+    </>
   );
 }

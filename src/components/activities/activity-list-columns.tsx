@@ -15,6 +15,10 @@ export const columns: ColumnDef<Activity>[] = [
     header: "일자",
   },
   {
+    accessorKey: "productId",
+    header: "제품명",
+  },
+  {
     accessorKey: "type",
     header: "활동 유형",
   },

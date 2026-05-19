@@ -23,10 +23,11 @@ export default function Page() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex justify-end">
+      <div className="flex justify-between">
+        <h1 className="px-2 text-2xl font-bold">배출계수</h1>
         <Button size="lg" onClick={() => setIsModalOpen(true)}>
           <PlusIcon />
-          배출 계수 추가
+          배출계수 추가
         </Button>
       </div>
       <EmissionList emissionFactors={emissionFactors ?? []} />

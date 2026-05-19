@@ -249,7 +249,6 @@ export const emissionFactors: EmissionFactor[] = [
     type: "전기",
     name: "한국전력",
     factor: 0.456,
-
     scope: 2,
     effectiveDate: "2025-01-01",
     isActive: true,
@@ -259,7 +258,6 @@ export const emissionFactors: EmissionFactor[] = [
     type: "원소재",
     name: "플라스틱 1",
     factor: 2.3,
-
     scope: 3,
     effectiveDate: "2025-01-01",
     isActive: true,
@@ -269,7 +267,6 @@ export const emissionFactors: EmissionFactor[] = [
     type: "원소재",
     name: "플라스틱 2",
     factor: 3.2,
-
     scope: 3,
     effectiveDate: "2025-01-01",
     isActive: true,
@@ -279,7 +276,6 @@ export const emissionFactors: EmissionFactor[] = [
     type: "운송",
     name: "트럭",
     factor: 3.5,
-
     scope: 3,
     effectiveDate: "2025-01-01",
     isActive: true,
